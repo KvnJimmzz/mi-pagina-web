@@ -1,0 +1,673 @@
+
+/* ==============================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+:root {
+  --background: #101010;
+  --surface: #191919;
+  --surface-light: #222222;
+  --text: #f5f5f5;
+  --text-muted: #a5a5a5;
+  --accent: #c9a66b;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #101010;
+}
+
+
+/* ==============================
+   NAVEGACIÓN
+================================ */
+
+.header {
+  width: 100%;
+  background: rgba(16, 16, 16, 0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+}
+
+.navbar {
+  max-width: 1250px;
+  min-height: 80px;
+  margin: auto;
+  padding: 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links .nav-contact {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 22px;
+  transition: all 0.3s ease;
+}
+
+.nav-links .nav-contact:hover {
+  background: var(--accent);
+  color: #101010;
+}
+
+
+/* ==============================
+   PORTADA
+================================ */
+
+.hero {
+  max-width: 1250px;
+  min-height: 650px;
+  margin: auto;
+  padding: 90px 35px;
+
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.hero-content {
+  animation: slideUp 0.9s ease both;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-description {
+  color: var(--text-muted);
+  max-width: 480px;
+  font-size: 1rem;
+  margin-bottom: 35px;
+}
+
+.hero-buttons,
+.contact-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #101010;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  height: 490px;
+  position: relative;
+  animation: fadeIn 1.2s ease both;
+}
+
+.hero-image img {
+  height: 100%;
+  border-radius: 3px;
+  filter: brightness(0.8);
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-caption span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+
+.image-caption small {
+  color: var(--accent);
+  letter-spacing: 3px;
+}
+
+
+/* ==============================
+   SOBRE MÍ
+================================ */
+
+.section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 110px 35px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.about-image {
+  height: 480px;
+  overflow: hidden;
+}
+
+.about-image img {
+  height: 100%;
+  transition: transform 0.7s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+.about-content h2,
+.section-heading h2,
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 25px;
+}
+
+.about-content p:not(.eyebrow) {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+}
+
+.about-content .signature {
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.8rem;
+  margin-top: 30px;
+}
+
+
+/* ==============================
+   PORTAFOLIO
+================================ */
+
+.portfolio {
+  max-width: 1400px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.section-heading > p:last-child {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.55);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    transparent 70%
+  );
+
+  transition: background 0.4s ease;
+}
+
+.gallery-overlay span {
+  color: var(--accent);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.gallery-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+
+/* ==============================
+   SERVICIOS
+================================ */
+
+.services {
+  background: var(--surface);
+  max-width: 100%;
+  padding-left: max(35px, calc((100% - 1180px) / 2));
+  padding-right: max(35px, calc((100% - 1180px) / 2));
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  padding: 35px 25px;
+  border: 1px solid var(--border);
+  transition: all 0.35s ease;
+}
+
+.service-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-8px);
+  background: var(--surface-light);
+}
+
+.service-card > span {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 25px 0 15px;
+}
+
+.service-card p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+
+/* ==============================
+   CONTACTO
+================================ */
+
+.contact {
+  text-align: center;
+  padding-top: 130px;
+  padding-bottom: 130px;
+}
+
+.contact h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.contact > p:not(.eyebrow) {
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 35px;
+}
+
+.contact-buttons {
+  justify-content: center;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+  border-top: 1px solid var(--border);
+  min-height: 100px;
+  padding: 25px 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  max-width: 1250px;
+  margin: auto;
+}
+
+.footer p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.instagram-link {
+  color: var(--accent);
+  font-size: 0.85rem;
+  transition: opacity 0.3s ease;
+}
+
+.instagram-link:hover {
+  opacity: 0.65;
+}
+
+
+/* ==============================
+   ANIMACIONES
+================================ */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ==============================
+   TABLETS
+================================ */
+
+@media (max-width: 950px) {
+
+  .hero {
+    gap: 35px;
+    min-height: auto;
+  }
+
+  .hero-image {
+    height: 400px;
+  }
+
+  .about {
+    gap: 40px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* ==============================
+   DISPOSITIVOS MÓVILES
+================================ */
+
+@media (max-width: 650px) {
+
+  .navbar {
+    min-height: 70px;
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+  }
+
+  .nav-links li:nth-child(2),
+  .nav-links li:nth-child(4) {
+    display: none;
+  }
+
+  .nav-links .nav-contact {
+    padding: 7px 12px;
+  }
+
+  .hero {
+    padding: 65px 22px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .section {
+    padding: 75px 22px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .gallery-item {
+    height: 350px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .contact {
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+}
+
+
+/* ==============================
+   PANTALLAS MUY PEQUEÑAS
+================================ */
+
+@media (max-width: 380px) {
+
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-image {
+    height: 280px;
+  }
+
+}
+
+
+/* ==============================
+   ACCESIBILIDAD
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
